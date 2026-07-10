@@ -258,14 +258,13 @@ body.lock{overflow:hidden;height:100vh;}
     <div class="sec" id="aplica">
       <div class="sec-h"><span class="num">03</span><h2>Aplica</h2><span class="rule"></span></div>
       <form class="form-card reveal" id="applyForm"
-            action="https://api.web3forms.com/submit"
-            method="POST" enctype="multipart/form-data">
+            name="marketing-assistant" method="POST"
+            data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
         <h3>Dos minutos<em>.</em></h3>
         <p class="lead2">Llena esto, adjunta tu CV o una imagen, y lo reviso personalmente.</p>
 
-        <input type="hidden" name="access_key" value="150596da-aba4-4fba-885c-6e78bc490d80" />
-        <input type="hidden" name="subject" value="Nueva aplicación · Marketing Assistant" />
-        <input type="hidden" name="from_name" value="Aplicaciones · Marketing Assistant" />
+        <input type="hidden" name="form-name" value="marketing-assistant" />
+        <p style="display:none"><label>No llenar: <input name="bot-field" /></label></p>
 
         <div class="field"><label>Nombre completo <em>Requerido</em></label>
           <input type="text" name="Nombre" placeholder="Tu nombre y apellido" required /></div>
@@ -329,8 +328,9 @@ file.addEventListener('change',()=>{
 const form=document.getElementById('applyForm'),done=document.getElementById('done');
 form.addEventListener('submit',function(e){
   e.preventDefault();
+  if(!form.reportValidity())return;
   form.querySelector('.submit .lbl').textContent='Enviando…';
-  fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+  fetch('/',{method:'POST',body:new FormData(form)})
     .then(()=>{done.classList.add('show');window.scrollTo(0,0);})
     .catch(()=>{done.classList.add('show');window.scrollTo(0,0);});
 });
